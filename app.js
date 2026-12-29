@@ -14,7 +14,7 @@ $('#app').innerHTML=`
 </section>
 <section class="tale"><p>${t.tale}</p></section>
 <section class="fest" id="fest"><div class="hall">${shot('kluonas','(min-width:960px) 58vw,100vw')}</div><div class="words"><h2>${t.festH}</h2><p>${t.festP}</p><p>${t.festQ}</p></div></section>
-<section class="rooms" id="rooms"><h2>${t.roomsH}</h2>${room.map((r,i)=>`<figure class="r${i}">${shot(r,'(min-width:960px) 42vw,100vw')}<figcaption><b>${t.rooms[i+1]}</b> ${t.says[i+1]}</figcaption></figure>`).join('')}</section>
+<section class="rooms" id="rooms"><div class="head"><h2>${t.roomsH}</h2><p>${t.roomsP}</p></div>${room.map((r,i)=>`<figure class="r${i}">${shot(r,'(min-width:960px) 42vw,100vw')}<figcaption><b>${t.rooms[i+1]}</b> ${t.says[i+1]}</figcaption></figure>`).join('')}</section>
 <section class="beds" id="beds">${shot('siena','100vw')}<div class="under"><h2>${t.bedH}</h2><div>${rows(t.beds,'list')}<p>${t.bedP}</p></div></div></section>
 <section class="garden">${shot('sodas','(min-width:960px) 42vw,86vw')}<div class="words"><h2>${t.gardenH}</h2><p>${t.gardenP}</p><p>${t.knowP}</p></div></section>
 <section class="rate"><p>${t.rateP}</p><a class="read" href="${e(G.reviewsUrl)}" target="_blank" rel="noopener">${t.revA}</a></section>
