@@ -24,8 +24,8 @@ $('#app').innerHTML=`
  <div class="line"><label for="car">${t.lCar}</label><div class="slot wide"><input id="car" name="car" autocomplete="off" placeholder="${t.hCar}" maxlength="80"><p class="err" data-err="car"></p></div>
  <label for="name">${t.lName}</label><div class="slot"><input id="name" name="name" autocomplete="name" placeholder="${t.hName}" maxlength="80"><p class="err" data-err="name"></p></div>
  <label for="phone">${t.lPhone}</label><div class="slot"><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="${t.hPhone}" maxlength="30"><p class="err" data-err="phone"></p></div></div>
- <label class="extra" for="message">${t.fMsg}</label><textarea id="message" name="message" rows="2" maxlength="1000" placeholder="${t.hMsg}"></textarea><p class="err" data-err="message"></p>
- <button class="go" type="submit">${t.send}</button></form></div></section>
+ <div class="note"><label class="extra" for="message">${t.fMsg}</label><textarea id="message" name="message" rows="2" maxlength="1000" placeholder="${t.hMsg}"></textarea><p class="err" data-err="message"></p>
+ <button class="go" type="submit">${t.send}</button></div></form></div></section>
 </main>
 <footer id="contacts">${mark}<div class="where"><h2>${t.conH}</h2><p>${t.addr}<br>${t.far}</p><p class="links"><a href="${G.tel}">${G.phone}</a><a href="${e(G.map)}" target="_blank" rel="noopener">${t.map}</a><a href="${G.facebook}" target="_blank" rel="noopener">Facebook</a><a href="${G.instagram}" target="_blank" rel="noopener">Instagram</a></p></div>
  <p class="end"><a href="taisykles.html">${t.rules}</a><a href="privatumas.html">${t.priv}</a><span>${t.demo}</span></p></footer>
