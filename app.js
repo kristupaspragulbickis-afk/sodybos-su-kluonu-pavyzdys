@@ -3,7 +3,7 @@ Base.start((t,lang)=>{
 const G=Base.G,e=Base.esc,$=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const tall={w:1200,h:1593},pic=(n,s,alt,o)=>Base.pic(n,s,{alt,...o}),room=['veranda','biblioteka','virtuve','miegamasis'],show=[['zvakes',t.altBarn],['kluonas',t.altR[0]],...room.map((r,i)=>[r,t.altR[i+1]]),['siena',t.altWall],['sodas',t.altGarden]];
 let top=Base.kept('topic');if(!(top>=0&&top<4))top=0;
-const rows=(x,c)=>`<dl class="${c}">${x.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`,shot=(n,s)=>{const i=show.findIndex(x=>x[0]===n);return `<button type="button" class="shot" data-shot="${i}" aria-label="${t.zoom}: ${e(show[i][1])}">${pic(n,s,'',n==='siena'?{}:tall)}</button>`};
+const rows=(x,c)=>`<dl class="${c}">${x.map(([a,b,c])=>`<div><dt>${a}<small>${c}</small></dt><dd>${b}</dd></div>`).join('')}</dl>`,shot=(n,s)=>{const i=show.findIndex(x=>x[0]===n);return `<button type="button" class="shot" data-shot="${i}" aria-label="${t.zoom}: ${e(show[i][1])}">${pic(n,s,'',n==='siena'?{}:tall)}</button>`};
 const menu=t.nav.map((x,i)=>`<a href="#${['fest','rooms','beds','contacts'][i]}">${x}</a>`).join('');
 // The mark is their own window: white shutters with slanting boards.
 const slant=(x,d)=>[14,30,46,62,78].map(y=>`M${x} ${y+(d>0?0:14)}L${x+20} ${y+(d>0?14:0)}`).join(''),mark=`<svg class="mark" viewBox="0 0 120 112" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M30 6h60M34 12h52v84H34zM30 102h60M60 12v84M34 38h52M34 68h26M60 68h26M8 12h22v84H8zM90 12h22v84H90z${slant(9,1)}${slant(91,-1)}"/></svg>`;
