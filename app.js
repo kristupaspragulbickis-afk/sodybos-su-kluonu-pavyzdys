@@ -27,7 +27,7 @@ $('#app').innerHTML=`
  <button class="go" type="submit">${t.send}</button></form></div></section>
 </main>
 <footer id="contacts">${mark}<div class="where"><h2>${t.conH}</h2><p>${t.addr}<br>${t.far}</p><p class="links"><a href="${G.tel}">${G.phone}</a><a href="${e(G.map)}" target="_blank" rel="noopener">${t.map}</a><a href="${G.facebook}" target="_blank" rel="noopener">Facebook</a><a href="${G.instagram}" target="_blank" rel="noopener">Instagram</a></p></div>
- <p class="end"><a href="privatumas.html">${t.priv}</a><span>${t.demo}</span></p></footer>
+ <p class="end"><a href="taisykles.html">${t.rules}</a><a href="privatumas.html">${t.priv}</a><span>${t.demo}</span></p></footer>
 <dialog aria-label="${t.see}"><div id="big"></div><button type="button" id="prev" aria-label="${t.prev}">‹</button><button type="button" id="next" aria-label="${t.next}">›</button><button type="button" id="shut">${t.shut}</button></dialog>
 <div class="dock" id="dock"><a href="${G.tel}">${t.call}</a><a href="#form">${t.ask}</a></div>`;
 const choose=i=>{top=i;Base.keep('topic',i);for(const b of all('[data-pick]'))b.setAttribute('aria-pressed',+b.dataset.pick===i)};
