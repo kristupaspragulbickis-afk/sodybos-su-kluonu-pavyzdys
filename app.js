@@ -17,6 +17,7 @@ $('#app').innerHTML=`
 <section class="rooms" id="rooms"><div class="head"><h2>${t.roomsH}</h2><p>${t.roomsP}</p></div>${room.map((r,i)=>`<figure class="r${i}">${shot(r,'(min-width:960px) 42vw,100vw')}<figcaption><b>${t.rooms[i+1]}</b> ${t.says[i+1]}</figcaption></figure>`).join('')}</section>
 <section class="beds" id="beds">${shot('siena','100vw')}<div class="under"><h2>${t.bedH}</h2><div>${rows(t.beds,'list')}<p>${t.bedP}</p></div></div></section>
 <section class="garden">${shot('sodas','(min-width:960px) 42vw,86vw')}<div class="words"><h2>${t.gardenH}</h2><p>${t.gardenP}</p><p>${t.knowP}</p></div></section>
+<section class="facts"><h2>${t.factsH}</h2><dl>${t.facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
 <section class="rate"><p>${t.rateP}</p><a class="read" href="${e(G.reviewsUrl)}" target="_blank" rel="noopener">${t.revA}</a></section>
 <section class="book" id="book"><div class="words"><h2>${t.formH}</h2><p>${t.formP} <a class="ring" href="${G.tel}">${G.phone}</a></p></div>
  <div id="box"><form id="form"><fieldset><legend>${t.topic}</legend>${t.picks.map((x,i)=>`<button type="button" data-pick="${i}">${x}</button>`).join('')}</fieldset>
