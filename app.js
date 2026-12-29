@@ -4,21 +4,20 @@ const G=Base.G,e=Base.esc,$=s=>document.querySelector(s),all=s=>[...document.que
 const tall={w:1200,h:1593},pic=(n,s,alt,o)=>Base.pic(n,s,{alt,...o}),room=['veranda','biblioteka','virtuve','miegamasis'],show=[['zvakes',t.altBarn],['kluonas',t.altR[0]],...room.map((r,i)=>[r,t.altR[i+1]]),['siena',t.altWall],['sodas',t.altGarden]];
 let top=Base.kept('topic');if(!(top>=0&&top<4))top=0;
 const rows=(x,c)=>`<dl class="${c}">${x.map(([a,b,c])=>`<div><dt>${a}<small>${c}</small></dt><dd>${b}</dd></div>`).join('')}</dl>`,shot=(n,s)=>{const i=show.findIndex(x=>x[0]===n);return `<button type="button" class="shot" data-shot="${i}" aria-label="${t.zoom}: ${e(show[i][1])}">${pic(n,s,'',n==='siena'?{}:tall)}</button>`};
-const menu=t.nav.map((x,i)=>`<a href="#${['fest','beds','sauna','contacts'][i]}">${x}</a>`).join('');
+const menu=t.nav.map((x,i)=>`<a href="#${['fest','beds','facts','contacts'][i]}">${x}</a>`).join('');
 // The mark is their own window: white shutters with slanting boards.
 const slant=(x,d)=>[14,30,46,62,78].map(y=>`M${x} ${y+(d>0?0:14)}L${x+20} ${y+(d>0?14:0)}`).join(''),mark=`<svg class="mark" viewBox="0 0 120 112" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M30 6h60M34 12h52v84H34zM30 102h60M60 12v84M34 38h52M34 68h26M60 68h26M8 12h22v84H8zM90 12h22v84H90z${slant(9,1)}${slant(91,-1)}"/></svg>`;
 $('#app').innerHTML=`
 <main id="top"><section class="hero">${pic('zvakes','(min-width:960px) 100vw,130vw',t.altBarn,{...tall,first:true})}
  <header><a class="home" href="#top" aria-label="Pagulbis">${mark}</a><nav>${menu}</nav><a class="tel" href="${G.tel}">${G.phone}</a><div class="langs">${['lt','en','ru'].map(l=>`<button type="button" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div></header>
- <div class="say"><h1><span class="word">Pagulbis</span> <span class="what">${t.h1}</span></h1><div class="acts"><a class="go" id="want" href="#form">${t.want}</a><a class="see" href="#fest">${t.see}</a><span class="demo">${t.demo}</span></div></div>
+ <div class="say"><h1><span class="word">Pagulbis</span> <span class="what">${t.h1}</span></h1><div class="acts"><a class="go" id="want" href="#form">${t.want}</a><a class="see" href="#about">${t.see}</a><span class="demo">${t.demo}</span></div></div>
 </section>
-<section class="tale"><p>${t.tale}</p></section>
+<section class="tale" id="about"><p>${t.tale}</p></section>
 <section class="fest" id="fest"><div class="hall">${shot('kluonas','(min-width:960px) 58vw,100vw')}</div><div class="words"><h2>${t.festH}</h2><p>${t.festP}</p><p>${t.festQ}</p></div></section>
 <section class="garden">${shot('sodas','(min-width:960px) 42vw,86vw')}<div class="words"><h2>${t.yardH}</h2><p>${t.yardP}</p><p>${t.yardQ}</p></div></section>
 <section class="beds" id="beds">${shot('siena','100vw')}<div class="under"><div class="head"><h2>${t.bedH}</h2><p>${t.bedP}</p><p>${t.roomsP}</p></div>${rows(t.beds,'list')}</div></section>
 <section class="rooms">${room.map((r,i)=>`<figure class="r${i}">${shot(r,'(min-width:960px) 42vw,100vw')}<figcaption><b>${t.rooms[i+1]}</b></figcaption></figure>`).join('')}</section>
-<section class="sauna" id="sauna"><h2>${t.gardenH}</h2><p>${t.gardenP}</p></section>
-<section class="facts"><h2>${t.factsH}</h2><dl>${t.facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
+<section class="facts" id="facts"><h2>${t.factsH}</h2><dl>${t.facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
 <section class="rate"><p>${t.rateP}</p><a class="read" href="${e(G.reviewsUrl)}" target="_blank" rel="noopener">${t.revA}</a></section>
 <section class="book" id="book"><div class="words"><h2>${t.formH}</h2><p>${t.formP} <a class="ring" href="${G.tel}">${G.phone}</a></p></div>
  <div id="box"><form id="form"><fieldset><legend>${t.topic}</legend>${t.picks.map((x,i)=>`<button type="button" data-pick="${i}">${x}</button>`).join('')}</fieldset>
