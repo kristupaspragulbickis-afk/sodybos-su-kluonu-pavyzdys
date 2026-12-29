@@ -17,7 +17,7 @@ const pic=(name,sizes,{alt='',w=1200,h=800,first=false}={})=>`<img src="photos/$
 // Draws the page again in every language. Buttons with data-lang switch it. draw(texts, language) writes the HTML and calls Base.form.
 let draw;
 const show=()=>{document.documentElement.lang=lang;draw(T[lang],lang);for(const b of document.querySelectorAll('[data-lang]')){b.setAttribute('aria-pressed',b.dataset.lang===lang);b.onclick=()=>{lang=b.dataset.lang;try{localStorage.lang=lang}catch{}show();$(`[data-lang=${lang}]`).focus({preventScroll:true})}}};
-const start=f=>{draw=f;show();if(location.hash.length>1)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()};
+const start=f=>{draw=f;show();setTimeout(()=>{document.documentElement.dataset.ready=''},2600);if(location.hash.length>1)document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()};
 // The request form. In the HTML: fields named message, car, name, phone and, for each, an empty element data-err="car" below it.
 // marked() gives the list of things the customer picked elsewhere; then the description is optional. sent(data) shows the result.
 function form(f,{marked=()=>[],sent}){
