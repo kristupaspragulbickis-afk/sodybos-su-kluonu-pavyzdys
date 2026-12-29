@@ -1,31 +1,33 @@
-// The page itself, made for "Pagulbis": their own photos carry it. The barn by candlelight opens the page, the rooms follow as large photos.
+// The page itself, made for "Pagulbis": the barn by candlelight under a large name, the old house as a page of uneven photos, and a request written as one sentence.
 Base.start((t,lang)=>{
 const G=Base.G,e=Base.esc,$=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const tall={w:1200,h:1593},pic=(n,s,alt,o)=>Base.pic(n,s,{alt,...o}),room=['veranda','biblioteka','virtuve','miegamasis'],show=[['zvakes',t.altBarn],['kluonas',t.altR[0]],...room.map((r,i)=>[r,t.altR[i+1]]),['siena',t.altWall],['sodas',t.altGarden]];
 let top=Base.kept('topic');if(!(top>=0&&top<4))top=0;
 const rows=(x,c)=>`<dl class="${c}">${x.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`,shot=(n,s)=>{const i=show.findIndex(x=>x[0]===n);return `<button type="button" class="shot" data-shot="${i}" aria-label="${t.zoom}: ${e(show[i][1])}">${pic(n,s,'',n==='siena'?{}:tall)}</button>`};
 const menu=t.nav.map((x,i)=>`<a href="#${['fest','rooms','beds','contacts'][i]}">${x}</a>`).join('');
+// The mark is their own window: white shutters with slanting boards.
+const slant=(x,d)=>[14,30,46,62,78].map(y=>`M${x} ${y+(d>0?0:14)}L${x+20} ${y+(d>0?14:0)}`).join(''),mark=`<svg class="mark" viewBox="0 0 120 112" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M30 6h60M34 12h52v84H34zM30 102h60M60 12v84M34 38h52M34 68h26M60 68h26M8 12h22v84H8zM90 12h22v84H90z${slant(9,1)}${slant(91,-1)}"/></svg>`;
 $('#app').innerHTML=`
 <main id="top"><section class="hero">${pic('zvakes','(min-width:960px) 100vw,130vw',t.altBarn,{...tall,first:true})}
- <header><a class="name" href="#top">Pagulbis</a><nav>${menu}</nav><a class="tel" href="${G.tel}">${G.phone}</a><div class="langs">${['lt','en','ru'].map(l=>`<button type="button" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div></header>
- <div class="say"><h1>${t.h1}</h1><p>${t.lead}</p><div class="acts"><a class="go" id="want" href="#form">${t.want}</a><a class="see" href="#rooms">${t.see}</a></div></div><p class="demo">${t.demo}</p>
+ <header><a class="home" href="#top" aria-label="Pagulbis">${mark}</a><nav>${menu}</nav><a class="tel" href="${G.tel}">${G.phone}</a><div class="langs">${['lt','en','ru'].map(l=>`<button type="button" data-lang="${l}">${l.toUpperCase()}</button>`).join('')}</div></header>
+ <div class="say"><h1><span class="word">Pagulbis</span> <span class="what">${t.h1}</span></h1><div class="acts"><a class="go" id="want" href="#form">${t.want}</a><a class="see" href="#rooms">${t.see}</a><span class="demo">${t.demo}</span></div></div>
 </section>
-<section class="fest" id="fest"><div class="words"><h2>${t.barnH}</h2><p class="big">${t.barnP}</p>${rows(t.barn,'parts')}</div>${rows(t.fits,'fits')}<div class="hall">${shot('kluonas','(min-width:960px) 50vw,100vw')}</div></section>
-<section class="rooms" id="rooms"><h2>${t.roomsH}</h2><div class="row">${room.map((r,i)=>`<figure>${shot(r,'(min-width:960px) 24vw,74vw')}<figcaption><b>${t.rooms[i+1]}</b>${t.says[i+1]}</figcaption></figure>`).join('')}</div></section>
-<section class="beds" id="beds">${shot('siena','(min-width:960px) 60vw,100vw')}<div class="words"><h2>${t.bedH}</h2>${rows(t.beds,'parts')}<p>${t.bedP}</p></div></section>
-<section class="garden"><div class="words"><h2>${t.gardenH}</h2><p class="big">${t.gardenP}</p><h3>${t.knowH}</h3>${rows(t.know,'facts')}</div>${shot('sodas','(min-width:960px) 42vw,100vw')}</section>
-<section class="rate"><h2>${t.rateH}</h2><ul>${t.rate.map(([n,w])=>`<li><b>${n}</b>${w}</li>`).join('')}</ul><a class="read" href="${e(G.reviewsUrl)}" target="_blank" rel="noopener">${t.revA}</a></section>
-<section class="book" id="book"><div class="words"><h2>${t.formH}</h2><div><p class="big">${t.formP}</p><p class="ring"><a href="${G.tel}">${G.phone}</a></p></div></div>
+<section class="tale"><p>${t.tale}</p></section>
+<section class="fest" id="fest"><div class="hall">${shot('kluonas','(min-width:960px) 58vw,100vw')}</div><div class="words"><h2>${t.festH}</h2><p>${t.festP}</p><p>${t.festQ}</p></div></section>
+<section class="rooms" id="rooms"><h2>${t.roomsH}</h2>${room.map((r,i)=>`<figure class="r${i}">${shot(r,'(min-width:960px) 42vw,100vw')}<figcaption><b>${t.rooms[i+1]}</b> ${t.says[i+1]}</figcaption></figure>`).join('')}</section>
+<section class="beds" id="beds">${shot('siena','100vw')}<div class="under"><h2>${t.bedH}</h2><div>${rows(t.beds,'list')}<p>${t.bedP}</p></div></div></section>
+<section class="garden">${shot('sodas','(min-width:960px) 42vw,86vw')}<div class="words"><h2>${t.gardenH}</h2><p>${t.gardenP}</p><p>${t.knowP}</p></div></section>
+<section class="rate"><p>${t.rateP}</p><a class="read" href="${e(G.reviewsUrl)}" target="_blank" rel="noopener">${t.revA}</a></section>
+<section class="book" id="book"><div class="words"><h2>${t.formH}</h2><p>${t.formP} <a class="ring" href="${G.tel}">${G.phone}</a></p></div>
  <div id="box"><form id="form"><fieldset><legend>${t.topic}</legend>${t.picks.map((x,i)=>`<button type="button" data-pick="${i}">${x}</button>`).join('')}</fieldset>
- <div class="trio"><div><label for="car">${t.fCar}</label><input id="car" name="car" autocomplete="off" placeholder="${t.hCar}" maxlength="80"><p class="err" data-err="car"></p></div>
- <div><label for="phone">${t.fPhone}</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30"><p class="err" data-err="phone"></p></div>
- <div><label for="name">${t.fName}</label><input id="name" name="name" autocomplete="name" maxlength="80"><p class="err" data-err="name"></p></div></div>
- <label for="message">${t.fMsg}</label><textarea id="message" name="message" rows="3" maxlength="1000" placeholder="${t.hMsg}"></textarea><p class="err" data-err="message"></p>
+ <div class="line"><label for="car">${t.lCar}</label><div class="slot wide"><input id="car" name="car" autocomplete="off" placeholder="${t.hCar}" maxlength="80"><p class="err" data-err="car"></p></div>
+ <label for="name">${t.lName}</label><div class="slot"><input id="name" name="name" autocomplete="name" placeholder="${t.hName}" maxlength="80"><p class="err" data-err="name"></p></div>
+ <label for="phone">${t.lPhone}</label><div class="slot"><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="${t.hPhone}" maxlength="30"><p class="err" data-err="phone"></p></div></div>
+ <label class="extra" for="message">${t.fMsg}</label><textarea id="message" name="message" rows="2" maxlength="1000" placeholder="${t.hMsg}"></textarea><p class="err" data-err="message"></p>
  <button class="go" type="submit">${t.send}</button></form></div></section>
 </main>
-<footer id="contacts"><div class="where"><h2>${t.conH}</h2><p>${t.addr}<br>${t.far}</p></div>
- <p class="links"><a href="${G.tel}">${G.phone}</a><a href="${e(G.map)}" target="_blank" rel="noopener">${t.map}</a></p><p class="links"><a href="${G.facebook}" target="_blank" rel="noopener">Facebook</a><a href="${G.instagram}" target="_blank" rel="noopener">Instagram</a></p><nav class="links">${menu}</nav>
- <p class="end"><span>Pagulbis</span><a href="privatumas.html">${t.priv}</a><span>${t.demo}</span></p></footer>
+<footer id="contacts">${mark}<div class="where"><h2>${t.conH}</h2><p>${t.addr}<br>${t.far}</p><p class="links"><a href="${G.tel}">${G.phone}</a><a href="${e(G.map)}" target="_blank" rel="noopener">${t.map}</a><a href="${G.facebook}" target="_blank" rel="noopener">Facebook</a><a href="${G.instagram}" target="_blank" rel="noopener">Instagram</a></p></div>
+ <p class="end"><a href="privatumas.html">${t.priv}</a><span>${t.demo}</span></p></footer>
 <dialog aria-label="${t.see}"><div id="big"></div><button type="button" id="prev" aria-label="${t.prev}">‹</button><button type="button" id="next" aria-label="${t.next}">›</button><button type="button" id="shut">${t.shut}</button></dialog>
 <div class="dock" id="dock"><a href="${G.tel}">${t.call}</a><a href="#form">${t.ask}</a></div>`;
 const choose=i=>{top=i;Base.keep('topic',i);for(const b of all('[data-pick]'))b.setAttribute('aria-pressed',+b.dataset.pick===i)};
